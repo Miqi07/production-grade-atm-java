@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Build
+        run: mvn -B clean compile
+      - name: Run tests
+        run: |
+          mkdir -p target/test-classes
+          javac -d target/test-classes $(find src/test/java src/main/java -name "*.java")
+          java -cp target/test-classes com.atm.AtmServiceTest

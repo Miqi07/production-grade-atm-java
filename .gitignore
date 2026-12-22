@@ -1,0 +1,6 @@
+.data/
+target/
+*.class
+*.log
+.idea/
+.vscode/
